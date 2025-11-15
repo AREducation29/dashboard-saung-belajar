@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Dashboard</title>
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font (as used by Tailwind) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Use Inter as the default font */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Hide scrollbar for aesthetics, but still allow scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        /* Style for the active nav link */
+        .nav-link.active {
+            background-color: #eef2ff; /* indigo-50 */
+            color: #4338ca; /* indigo-700 */
+            font-weight: 600;
+        }
+        /* Menambahkan style untuk tombol disabled */
+        button:disabled,
+        button[disabled] {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <!-- 
+          Sidebar / Navigation
+        -->
+        <nav class="md:fixed md:w-64 md:h-screen bg-white shadow-lg z-10">
+            <div class="flex items-center justify-center p-6 border-b">
+                <!-- Logo Placeholder -->
+                <svg class="h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                </svg>
+                <span class="ml-3 text-2xl font-bold text-indigo-700">EduDash</span>
+            </div>
+            
+            <!-- Navigation Links -->
+            <ul class="flex flex-row md:flex-col justify-around md:justify-start md:mt-6 px-2 md:px-4">
+                <li>
+                    <a href="#" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-gray-100" data-view="dashboard">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25A2.25 2.25 0 0113.5 8.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+                        <span class="ml-3 hidden md:inline">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-gray-100" data-view="schedule">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+                        <span class="ml-3 hidden md:inline">Teacher Schedule</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-gray-100" data-view="curriculum">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25" /></svg>
+                        <span class="ml-3 hidden md:inline">Curriculum</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-gray-100" data-view="students">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM12.75 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0z" /></svg>
+                        <span class="ml-3 hidden md:inline">Student Database</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-gray-100" data-view="reports">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+                        <span class="ml-3 hidden md:inline">Class Report</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 md:ml-64 pt-16 md:pt-0">
+            <div class="p-6 md:p-10">
+
+                <!-- View: Dashboard (Default) -->
+                <div id="view-dashboard" class="view-container">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Dashboard</h1>
+                    <!-- Summary Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-indigo-100 rounded-full">
+                                    <svg class="h-6 w-6 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM12.75 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0z" /></svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm text-gray-500">Total Students</p>
+                                    <p id="metric-total-students" class="text-2xl font-bold text-gray-900">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-green-100 rounded-full">
+                                    <svg class="h-6 w-6 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm text-gray-500">Active Teachers</p>
+                                    <p id="metric-total-teachers" class="text-2xl font-bold text-gray-900">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-blue-100 rounded-full">
+                                    <svg class="h-6 w-6 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25" /></svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm text-gray-500">Total Courses</p>
+                                    <p id="metric-total-courses" class="text-2xl font-bold text-gray-900">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-yellow-100 rounded-full">
+                                    <svg class="h-6 w-6 text-yellow-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm text-gray-500">Avg. Classes Left</p>
+                                    <p id="metric-avg-remaining" class="text-2xl font-bold text-gray-900">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Access Section -->
+                    <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">Upcoming Classes</h2>
+                            <ul id="upcoming-classes-list" class="divide-y divide-gray-200">
+                                <!-- JS will populate this -->
+                                <li class="py-3 text-gray-500">No upcoming classes.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">Recent Student Activity</h2>
+                            <ul id="recent-activity-list" class="divide-y divide-gray-200">
+                                <!-- JS will populate this -->
+                                <li class="py-3 text-gray-500">No recent activity.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View: Teacher Schedule -->
+                <div id="view-schedule" class="view-container hidden">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Teacher Schedule</h1>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <!-- Calendar Header -->
+                        <div class="flex items-center justify-between p-4 border-b">
+                            <button class="p-2 rounded-full hover:bg-gray-100">
+                                <svg class="h-5 w-5 text-gray-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+                            </button>
+                            <h2 class="text-xl font-semibold">November 2025</h2>
+                            <button class="p-2 rounded-full hover:bg-gray-100">
+                                <svg class="h-5 w-5 text-gray-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                            </button>
+                        </div>
+                        <!-- Calendar Grid -->
+                        <div class="grid grid-cols-7 gap-px bg-gray-200">
+                            <!-- Day Headers -->
+                            <div class="text-center py-3 bg-gray-50 text-sm font-semibold text-gray-600">Mon</div>
+                            <div class="text-center py-3 bg-gray-50 text-sm font-semibold text-gray-600">Tue</div>
+                            <div class="text-center py-3 bg-gray-50 text-sm font-semibold text-gray-600">Wed</div>
+                            <div class="text-center py-3 bg-gray-50 text-sm font-semibold text-gray-600">Thu</div>
+                            <div class="text-center py-3 bg-gray-50 text-sm font-semibold text-gray-600">Fri</div>
+                            <div class="text-center py-3 bg-gray-50 text-sm font-semibold text-gray-600">Sat</div>
+                            <div class="text-center py-3 bg-gray-50 text-sm font-semibold text-gray-600">Sun</div>
+                            
+                            <!-- Calendar Days (Static Example) -->
+                            <div class="h-32 bg-white p-2 overflow-y-auto no-scrollbar">
+                                <span class="text-sm font-medium text-gray-800">10</span>
+                            </div>
+                            <div class="h-32 bg-white p-2 overflow-y-auto no-scrollbar">
+                                <span class="text-sm font-medium text-gray-800">11</span>
+                                <div class="mt-1">
+                                    <div class="text-xs p-1 bg-green-100 text-green-700 rounded-md truncate">9:00 - Dr. Anya</div>
+                                </div>
+                            </div>
+                            <div class="h-32 bg-white p-2 overflow-y-auto no-scrollbar">
+                                <span class="text-sm font-medium text-gray-800">12</span>
+                            </div>
+                            <div class="h-32 bg-white p-2 overflow-y-auto no-scrollbar">
+                                <span class="text-sm font-medium text-gray-800">13</span>
+                                <div class="mt-1">
+                                    <div class="text-xs p-1 bg-blue-100 text-blue-700 rounded-md truncate">10:00 - Mr. Ben</div>
+                                    <div class="text-xs p-1 mt-1 bg-green-100 text-green-700 rounded-md truncate">14:00 - Dr. Anya</div>
+                                </div>
+                            </div>
+                            <div class="h-32 bg-white p-2 overflow-y-auto no-scrollbar">
+                                <span class="text-sm font-medium text-gray-800">14</span>
+                            </div>
+                            <div class="h-32 bg-white p-2 overflow-y-auto no-scrollbar">
+                                <span class="text-sm font-medium text-gray-800">15</span>
+                            </div>
+                            <div class="h-32 bg-white p-2 overflow-y-auto no-scrollbar">
+                                <span class="text-sm font-medium text-gray-800">16</span>
+                            </div>
+                            <!-- More days... -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View: Curriculum -->
+                <div id="view-curriculum" class="view-container hidden">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Curriculum</h1>
+                    <div id="curriculum-accordion" class="space-y-4">
+                        <!-- JS will populate this -->
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h2 class="text-xl font-semibold text-gray-800">Loading curriculum...</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View: Student Database -->
+                <div id="view-students" class="view-container hidden">
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-6">
+                        <h1 class="text-3xl font-bold text-gray-800">Student Database</h1>
+                        <button id="add-student-btn" class="mt-4 sm:mt-0 bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-indigo-700 transition-colors flex items-center">
+                            <svg class="h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+                            Add Student
+                        </button>
+                    </div>
+                    
+                    <!-- Search Bar -->
+                    <div class="mb-4">
+                        <input type="text" id="student-db-search" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Search students by name or email...">
+                    </div>
+
+                    <!-- Student Table -->
+                    <div class="bg-white rounded-lg shadow-md overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="p-4 text-left text-sm font-semibold text-gray-600">Student ID</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-gray-600">Name</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-gray-600">Email</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-gray-600">Course</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-gray-600">Joined</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-gray-600">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-db-table" class="divide-y divide-gray-200">
+                                <!-- JS will populate this -->
+                                <tr>
+                                    <td colspan="6" class="p-4 text-center text-gray-500">Loading students...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- View: Class Report -->
+                <div id="view-reports" class="view-container hidden">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Class Report</h1>
+                    
+                    <!-- Search Bar -->
+                    <div class="mb-4">
+                        <input type="text" id="class-report-search" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Search reports by student name...">
+                    </div>
+
+                    <!-- Report Table -->
+                    <div class="bg-white rounded-lg shadow-md overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="p-4 text-left text-sm font-semibold text-gray-600">Student Name</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-gray-600">Course</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-gray-600">Purchased</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-gray-600">Attended</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-gray-600">Remaining</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-gray-600">Progress</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-gray-600">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="class-report-table" class="divide-y divide-gray-200">
+                                <!-- JS will populate this -->
+                                <tr>
+                                    <td colspan="7" class="p-4 text-center text-gray-500">Loading reports...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Student Modal -->
+    <div id="student-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-lg p-6">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h2 id="modal-title" class="text-2xl font-bold text-gray-800">Add New Student</h2>
+                <button id="modal-close-btn" class="p-1 rounded-full text-gray-500 hover:bg-gray-200">
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            
+            <form id="student-form">
+                <input type="hidden" id="student-id-field">
+                
+                <div class="mb-4">
+                    <label for="student-name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text" id="student-name" class="w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500" required>
+                </div>
+                <div class="mb-4">
+                    <label for="student-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" id="student-email" class="w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500" required>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="student-course" class="block text-sm font-medium text-gray-700 mb-1">Course</label>
+                        <select id="student-course" class="w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500" required>
+                            <!-- Options populated by JS -->
+                            <option value="">Loading courses...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="student-quota" class="block text-sm font-medium text-gray-700 mb-1">Class Quota</label>
+                        <select id="student-quota" class="w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500" required>
+                            <option value="10">10 Classes</option>
+                            <option value="20">20 Classes</option>
+                            <option value="30">30 Classes</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- This field would be part of an "edit" or "update attendance" form, not new student -->
+                <div class="mb-4 hidden" id="student-attended-group">
+                    <label for="student-attended" class="block text-sm font-medium text-gray-700 mb-1">Classes Attended</label>
+                    <input type="number" id="student-attended" class="w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500" min="0">
+                </div>
+
+                <div class="flex justify-end pt-4 border-t mt-6">
+                    <button type="button" id="modal-cancel-btn" class="bg-gray-100 text-gray-700 font-semibold py-2 px-4 rounded-lg hover:bg-gray-200 transition-colors mr-3">Cancel</button>
+                    <button type="submit" id="modal-save-btn" class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-indigo-700 transition-colors">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 bg-green-500 text-white py-3 px-5 rounded-lg shadow-xl transition-all translate-x-[150%] opacity-0 duration-300 z-50">
+        <span id="toast-message">Success!</span>
+    </div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // ========================================================================
+    // KONFIGURASI PENTING
+    // ========================================================================
+    
+    // !! PENTING !!
+    // GANTI string kosong ini dengan URL Web App Anda yang telah di-deploy dari Google Apps Script.
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbywPOtWmMxmUJmUI1pwDSFb6wCyM3RSFsLTXwrqBvczvh9InP_5LDhccNd6hY64JBH44Q/exec'; // <-- PASTE URL DEPLOYMENT ANDA DI SINI
+
+    // ========================================================================
+    // STATE & MOCK DATA
+    // ========================================================================
+    
+    let state = {
+        currentView: 'dashboard',
+        students: [],
+        teachers: [],
+        courses: [],
+        schedule: [], // Schedule masih statis di demo ini
+        editingStudentId: null,
+    };
+
+    // ========================================================================
+    // GOOGLE SHEETS API FUNCTIONS (NYATA)
+    // ========================================================================
+    
+    /**
+     * Menampilkan notifikasi toast.
+     * @param {string} message - Pesan yang akan ditampilkan.
+     * @param {boolean} [isError=false] - Apakah toast ini untuk error.
+     */
+    function showToast(message, isError = false) {
+        const toast = document.getElementById('toast-notification');
+        const toastMessage = document.getElementById('toast-message');
+        
+        toastMessage.textContent = message;
+        toast.classList.remove('bg-green-500', 'bg-red-500', 'translate-x-[150%]', 'opacity-0');
+        
+        if (isError) {
+            toast.classList.add('bg-red-500');
+        } else {
+            toast.classList.add('bg-green-500');
+        }
+        
+        toast.classList.remove('translate-x-[150%]', 'opacity-0');
+        toast.classList.add('translate-x-0', 'opacity-100');
+
+        setTimeout(() => {
+            toast.classList.remove('translate-x-0', 'opacity-100');
+            toast.classList.add('translate-x-[150%]', 'opacity-0');
+        }, 3000);
+    }
+    
+    /**
+     * Memuat semua data awal dari Google Sheets.
+     */
+    async function loadData() {
+        if (!GOOGLE_SCRIPT_URL) {
+            showToast('GOOGLE_SCRIPT_URL belum diatur di file HTML.', true);
+            console.error('GOOGLE_SCRIPT_URL is not set.');
+            return;
+        }
+
+        console.log("Memuat data dari Google Sheets...");
+        
+        try {
+            const response = await fetch(`${GOOGLE_SCRIPT_URL}?action=getAllData`);
+            const result = await response.json();
+            
+            if (!result.success) {
+                throw new Error(result.message);
+            }
+            
+            // Konversi angka dari string (Google Sheets sering mengembalikan angka sebagai string)
+            state.students = result.data.students.map(s => ({
+                ...s,
+                purchased: parseInt(s.purchased, 10) || 0,
+                attended: parseInt(s.attended, 10) || 0
+            }));
+            
+            state.teachers = result.data.teachers;
+            
+            // Memproses modul kursus (jika disimpan sebagai string dipisahkan koma)
+            state.courses = result.data.courses.map(c => ({
+                ...c,
+                // Asumsi modul disimpan di kolom 'modules' sebagai string "item1, item2, item3"
+                // Ubah ini jika struktur data Anda berbeda
+                modules: c.modules ? c.modules.split(',').map(item => item.trim()) : [] 
+            }));
+            
+            console.log("Data dimuat:", state);
+
+            // Render awal
+            renderAllViews();
+            showView('dashboard');
+            populateCourseDropdown();
+            
+        } catch (error) {
+            console.error('Gagal memuat data dari Google Sheets:', error);
+            showToast('Gagal memuat data. Periksa konsol.', true);
+        }
+    }
+    
+    /**
+     * Merender semua tampilan dengan data state saat ini.
+     */
+    function renderAllViews() {
+        renderDashboard();
+        renderSchedule(); // Catatan: Jadwal masih statis di demo ini
+        renderCurriculum();
+        renderStudentDatabase();
+        renderClassReport();
+    }
+    
+    /**
+     * Membuat siswa baru.
+     * @param {object} studentData - Data siswa baru.
+     */
+    async function createStudent(studentData) {
+        try {
+            const response = await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify({
+                    action: 'createStudent',
+                    data: studentData
+                }),
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            const result = await response.json();
+            if (result.success) {
+                state.students.push(result.data); // Tambahkan siswa baru yang dikembalikan dari API
+                renderAllViews();
+                closeStudentModal();
+                showToast('Siswa berhasil ditambahkan!');
+            } else {
+                throw new Error(result.message);
+            }
+        } catch (error) {
+            console.error('Error membuat siswa:', error);
+            showToast('Gagal menambahkan siswa.', true);
+        }
+    }
+
+    /**
+     * Memperbarui siswa yang ada.
+     * @param {string} studentId - ID siswa yang akan diperbarui.
+     * @param {object} studentData - Data yang diperbarui.
+     */
+    async function updateStudent(studentId, studentData) {
+        try {
+            const response = await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify({
+                    action: 'updateStudent',
+                    id: studentId,
+                    data: studentData
+                }),
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            const result = await response.json();
+            if (result.success) {
+                const index = state.students.findIndex(s => s.id == studentId); // Gunakan '==' untuk mencocokkan string/angka
+                if (index !== -1) {
+                    state.students[index] = { ...state.students[index], ...studentData, id: studentId };
+                }
+                renderAllViews();
+                closeStudentModal();
+                showToast('Siswa berhasil diperbarui!');
+            } else {
+                throw new Error(result.message);
+            }
+        } catch (error) {
+            console.error('Error memperbarui siswa:', error);
+            showToast('Gagal memperbarui siswa.', true);
+        }
+    }
+    
+    /**
+     * Menghapus siswa.
+     * @param {string} studentId - ID siswa yang akan dihapus.
+     */
+    async function deleteStudent(studentId) {
+        // Ganti konfirmasi browser bawaan dengan UI kustom jika diinginkan
+        if (!confirm('Apakah Anda yakin ingin menghapus siswa ini? Tindakan ini tidak dapat dibatalkan.')) {
+            return;
+        }
+
+        try {
+            const response = await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify({
+                    action: 'deleteStudent',
+                    id: studentId
+                }),
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            const result = await response.json();
+            if (result.success) {
+                state.students = state.students.filter(s => s.id != studentId); // Gunakan '!='
+                renderAllViews();
+                showToast('Siswa berhasil dihapus.');
+            } else {
+                throw new Error(result.message);
+            }
+        } catch (error) {
+            console.error('Error menghapus siswa:', error);
+            showToast('Gagal menghapus siswa.', true);
+        }
+    }
+
+    /**
+     * Menambah jumlah kelas yang dihadiri untuk siswa.
+     * @param {string} studentId - ID siswa.
+     */
+    async function markClassAttended(studentId) {
+        const student = state.students.find(s => s.id == studentId);
+        if (!student) return;
+        
+        const remaining = student.purchased - student.attended;
+        if (remaining <= 0) {
+            showToast('Siswa tidak memiliki sisa kelas.', true);
+            return;
+        }
+        
+        // Data yang akan diupdate hanya 'attended'.
+        // Backend 'updateStudent' akan menangani ini.
+        const updatedData = { 
+            ...student, // Kirim data lama
+            attended: student.attended + 1 // Tambah data baru
+        };
+
+        try {
+            const response = await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify({
+                    action: 'updateStudent', // Gunakan tindakan update generik
+                    id: studentId,
+                    data: updatedData // Kirim data lengkap (atau hanya data yang berubah, tergantung backend Anda)
+                }),
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            const result = await response.json();
+            if (result.success) {
+                student.attended = updatedData.attended; // Perbarui state lokal
+                renderAllViews();
+                showToast('Kehadiran kelas dicatat.');
+            } else {
+                throw new Error(result.message);
+            }
+        } catch (error) {
+            console.error('Error mencatat kehadiran:', error);
+            showToast('Gagal mencatat kehadiran.', true);
+        }
+    }
+
+    // ========================================================================
+    // FUNGSI RENDERING
+    // ========================================================================
+
+    function renderDashboard() {
+        document.getElementById('metric-total-students').textContent = state.students.length;
+        document.getElementById('metric-total-teachers').textContent = state.teachers.length;
+        document.getElementById('metric-total-courses').textContent = state.courses.length;
+
+        // Hitung rata-rata sisa kelas
+        if (state.students.length > 0) {
+            const totalRemaining = state.students.reduce((acc, s) => {
+                const remaining = (s.purchased || 0) - (s.attended || 0);
+                return acc + remaining;
+            }, 0);
+            const avgRemaining = totalRemaining / state.students.length;
+            document.getElementById('metric-avg-remaining').textContent = avgRemaining.toFixed(1);
+        } else {
+            document.getElementById('metric-avg-remaining').textContent = '0';
+        }
+        
+        // TODO: Ganti ini dengan data dari 'state.schedule' jika Anda mengimplementasikannya
+        const upcomingList = document.getElementById('upcoming-classes-list');
+        upcomingList.innerHTML = `
+            <li class="py-3 flex justify-between items-center">
+                <div>
+                    <p class="font-medium text-gray-800">10:00 - Data Science</p>
+                    <p class="text-sm text-gray-500">Dr. Anya Sharma</p>
+                </div>
+                <span class="text-sm text-gray-500">Today</span>
+            </li>
+            <li class="py-3 flex justify-between items-center">
+                <div>
+                    <p class="font-medium text-gray-800">14:00 - Web Development</p>
+                    <p class="text-sm text-gray-500">Mr. Ben Carter</p>
+                </div>
+                <span class="text-sm text-gray-500">Tomorrow</span>
+            </li>
+        `;
+        
+        // Mengisi Aktivitas Siswa Terbaru
+        const activityList = document.getElementById('recent-activity-list');
+        activityList.innerHTML = '';
+        if (state.students.length > 0) {
+            // Ambil 3 siswa terbaru (berdasarkan 'joined' jika ada, atau ambil 3 terakhir)
+            const recentStudents = [...state.students].sort((a, b) => new Date(b.joined) - new Date(a.joined)).slice(0, 3);
+            recentStudents.forEach(student => {
+                 activityList.innerHTML += `
+                    <li class="py-3 flex justify-between items-center">
+                        <div>
+                            <p class="font-medium text-gray-800">${student.name}</p>
+                            <p class="text-sm text-gray-500">Joined ${getCourseName(student.courseId)}</p>
+                        </div>
+                        <span class="text-sm text-gray-500">${student.joined}</span>
+                    </li>
+                 `;
+            });
+        } else {
+            activityList.innerHTML = '<li class="py-3 text-gray-500">No recent activity.</li>';
+        }
+    }
+    
+    function renderSchedule() {
+        // Ini adalah demo statis. Aplikasi nyata akan secara dinamis menghasilkan
+        // kalender dan mengisinya dari state.schedule.
+    }
+    
+    function renderCurriculum() {
+        const accordion = document.getElementById('curriculum-accordion');
+        accordion.innerHTML = '';
+        if (state.courses.length === 0) {
+            accordion.innerHTML = '<p class="text-gray-500">No courses found.</p>';
+            return;
+        }
+        
+        state.courses.forEach(course => {
+            const courseEl = document.createElement('div');
+            courseEl.className = 'bg-white rounded-lg shadow-md overflow-hidden';
+            
+            // Pastikan modules adalah array
+            const modules = Array.isArray(course.modules) ? course.modules : [];
+            const modulesList = modules.map(mod => 
+                `<li class="py-2 px-4 text-gray-700">${mod}</li>`
+            ).join('');
+            
+            courseEl.innerHTML = `
+                <button class="w-full flex justify-between items-center p-5 text-left accordion-toggle">
+                    <h2 class="text-xl font-semibold text-indigo-700">${course.title || 'Tanpa Judul'}</h2>
+                    <svg class="h-6 w-6 text-gray-500 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                </button>
+                <div class="accordion-content hidden px-5 pb-5 border-t">
+                    <h3 class="text-md font-semibold text-gray-800 mt-4 mb-2">Modules:</h3>
+                    <ul class="list-disc list-inside space-y-1">
+                        ${modulesList.length > 0 ? modulesList : '<li class="py-2 px-4 text-gray-700">Tidak ada modul.</li>'}
+                    </ul>
+                </div>
+            `;
+            accordion.appendChild(courseEl);
+        });
+    }
+    
+    function renderStudentDatabase(filter = '') {
+        const tableBody = document.getElementById('student-db-table');
+        tableBody.innerHTML = '';
+        
+        const filteredStudents = state.students.filter(s => 
+            (s.name && s.name.toLowerCase().includes(filter)) || 
+            (s.email && s.email.toLowerCase().includes(filter))
+        );
+        
+        if (filteredStudents.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-gray-500">No students found.</td></tr>`;
+            return;
+        }
+        
+        filteredStudents.forEach(student => {
+            const row = document.createElement('tr');
+            row.className = 'hover:bg-gray-50';
+            row.innerHTML = `
+                <td class="p-4 text-sm text-gray-700">${student.id}</td>
+                <td class="p-4 text-sm font-medium text-gray-900">${student.name}</td>
+                <td class="p-4 text-sm text-gray-700">${student.email}</td>
+                <td class="p-4 text-sm text-gray-700">${getCourseName(student.courseId)}</td>
+                <td class="p-4 text-sm text-gray-700">${student.joined ? new Date(student.joined).toLocaleDateString() : 'N/A'}</td>
+                <td class="p-4 text-sm text-gray-700">
+                    <button class="text-indigo-600 hover:text-indigo-800 font-medium mr-3 edit-student-btn" data-id="${student.id}">Edit</button>
+                    <button class="text-red-600 hover:text-red-800 font-medium delete-student-btn" data-id="${student.id}">Delete</button>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+    
+    function renderClassReport(filter = '') {
+        const tableBody = document.getElementById('class-report-table');
+        tableBody.innerHTML = '';
+        
+        const filteredStudents = state.students.filter(s => 
+            s.name && s.name.toLowerCase().includes(filter)
+        );
+        
+        if (filteredStudents.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-gray-500">No reports found.</td></tr>`;
+            return;
+        }
+        
+        filteredStudents.forEach(student => {
+            const purchased = student.purchased || 0;
+            const attended = student.attended || 0;
+            const remaining = purchased - attended;
+            const progress = (purchased > 0) ? (attended / purchased) * 100 : 0;
+            
+            let progressBarColor = 'bg-indigo-600';
+            if (progress > 80) progressBarColor = 'bg-green-600';
+            if (remaining <= 2 && remaining > 0) progressBarColor = 'bg-yellow-500';
+            if (remaining <= 0) progressBarColor = 'bg-red-600';
+
+            const row = document.createElement('tr');
+            row.className = 'hover:bg-gray-50';
+            row.innerHTML = `
+                <td class="p-4 text-sm font-medium text-gray-900">${student.name}</td>
+                <td class="p-4 text-sm text-gray-700">${getCourseName(student.courseId)}</td>
+                <td class="p-4 text-sm text-gray-700">${purchased}</td>
+                <td class="p-4 text-sm text-gray-700">${attended}</td>
+                <td class="p-4 text-sm font-bold ${remaining <= 2 ? 'text-red-600' : 'text-gray-900'}">${remaining}</td>
+                <td class="p-4 text-sm text-gray-700" style="min-width: 150px;">
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="${progressBarColor} h-2.5 rounded-full" style="width: ${progress.toFixed(0)}%"></div>
+                    </div>
+                </td>
+                <td class="p-4 text-sm text-gray-700">
+                    <button class="text-green-600 hover:text-green-800 font-medium mark-attended-btn" data-id="${student.id}" ${remaining <= 0 ? 'disabled' : ''} title="${remaining <= 0 ? 'No classes left' : 'Mark 1 class attended'}">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </button>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    // ========================================================================
+    // FUNGSI BANTUAN
+    // ========================================================================
+
+    function getCourseName(courseId) {
+        const course = state.courses.find(c => c.id == courseId); // Gunakan '=='
+        return course ? course.title : 'N/A';
+    }
+
+    function populateCourseDropdown() {
+        const select = document.getElementById('student-course');
+        select.innerHTML = '';
+        if (state.courses.length === 0) {
+            select.innerHTML = '<option value="">Tidak ada kursus</option>';
+            return;
+        }
+        state.courses.forEach(course => {
+            select.innerHTML += `<option value="${course.id}">${course.title}</option>`;
+        });
+    }
+
+    // ========================================================================
+    // LOGIKA NAVIGASI & MODAL
+    // ========================================================================
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const views = document.querySelectorAll('.view-container');
+
+    function showView(viewName) {
+        views.forEach(view => {
+            view.classList.add('hidden');
+        });
+        document.getElementById(`view-${viewName}`).classList.remove('hidden');
+        
+        navLinks.forEach(link => {
+            if (link.dataset.view === viewName) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+        state.currentView = viewName;
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const viewName = e.currentTarget.dataset.view;
+            showView(viewName);
+        });
+    });
+    
+    // Elemen Modal
+    const modal = document.getElementById('student-modal');
+    const addStudentBtn = document.getElementById('add-student-btn');
+    const closeModalBtn = document.getElementById('modal-close-btn');
+    const cancelModalBtn = document.getElementById('modal-cancel-btn');
+    const studentForm = document.getElementById('student-form');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSaveBtn = document.getElementById('modal-save-btn');
+    
+    // Bidang Form
+    const studentIdField = document.getElementById('student-id-field');
+    const studentNameField = document.getElementById('student-name');
+    const studentEmailField = document.getElementById('student-email');
+    const studentCourseField = document.getElementById('student-course');
+    const studentQuotaField = document.getElementById('student-quota');
+    const studentAttendedField = document.getElementById('student-attended');
+    const studentAttendedGroup = document.getElementById('student-attended-group');
+
+    function openStudentModal(studentId = null) {
+        state.editingStudentId = studentId;
+        studentForm.reset();
+        
+        if (studentId) {
+            // Mode Edit
+            const student = state.students.find(s => s.id == studentId); // Gunakan '=='
+            if (!student) return;
+            
+            modalTitle.textContent = 'Edit Student';
+            modalSaveBtn.textContent = 'Update Student';
+            studentIdField.value = student.id;
+            studentNameField.value = student.name;
+            studentEmailField.value = student.email;
+            studentCourseField.value = student.courseId;
+            studentQuotaField.value = student.purchased;
+            studentAttendedField.value = student.attended;
+            
+            studentAttendedGroup.classList.remove('hidden');
+            // Biarkan kuota bisa diedit jika diperlukan
+            studentQuotaField.disabled = false; 
+            
+        } else {
+            // Mode Tambah
+            modalTitle.textContent = 'Add New Student';
+            modalSaveBtn.textContent = 'Save Student';
+            studentIdField.value = '';
+            
+            studentAttendedGroup.classList.add('hidden');
+            studentQuotaField.disabled = false;
+        }
+        
+        modal.classList.remove('hidden');
+    }
+    
+    function closeStudentModal() {
+        modal.classList.add('hidden');
+        studentForm.reset();
+        state.editingStudentId = null;
+    }
+    
+    addStudentBtn.addEventListener('click', () => openStudentModal());
+    closeModalBtn.addEventListener('click', closeStudentModal);
+    cancelModalBtn.addEventListener('click', closeStudentModal);
+    
+    studentForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const studentData = {
+            name: studentNameField.value,
+            email: studentEmailField.value,
+            courseId: studentCourseField.value,
+            purchased: parseInt(studentQuotaField.value, 10),
+            attended: parseInt(studentAttendedField.value, 10) || 0
+        };
+        
+        // Nonaktifkan tombol untuk mencegah pengiriman ganda
+        modalSaveBtn.disabled = true;
+        modalSaveBtn.textContent = 'Saving...';
+        
+        try {
+            if (state.editingStudentId) {
+                // Perbarui siswa yang ada
+                await updateStudent(state.editingStudentId, studentData);
+            } else {
+                // Buat siswa baru
+                await createStudent(studentData);
+            }
+        } catch (error) {
+            console.error('Form submission error:', error);
+            showToast('Terjadi kesalahan.', true);
+        } finally {
+            // Aktifkan kembali tombol
+            modalSaveBtn.disabled = false;
+            // Teks tombol akan direset oleh logika open/close modal
+        }
+    });
+
+    // ========================================================================
+    // EVENT LISTENERS DINAMIS (untuk tabel, akordeon)
+    // ========================================================================
+
+    document.body.addEventListener('click', (e) => {
+        // Toggle Akordeon
+        const toggle = e.target.closest('.accordion-toggle');
+        if (toggle) {
+            const content = toggle.nextElementSibling;
+            const icon = toggle.querySelector('svg');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+        
+        // Tombol Edit Siswa
+        const editBtn = e.target.closest('.edit-student-btn');
+        if (editBtn) {
+            openStudentModal(editBtn.dataset.id);
+        }
+        
+        // Tombol Hapus Siswa
+        const deleteBtn = e.target.closest('.delete-student-btn');
+        if (deleteBtn) {
+            deleteStudent(deleteBtn.dataset.id);
+        }
+        
+        // Tombol Catat Kehadiran
+        const attendedBtn = e.target.closest('.mark-attended-btn');
+        if (attendedBtn && !attendedBtn.disabled) {
+            markClassAttended(attendedBtn.dataset.id);
+        }
+    });
+    
+    // Listener Pencarian/Filter
+    document.getElementById('student-db-search').addEventListener('input', (e) => {
+        renderStudentDatabase(e.target.value.toLowerCase());
+    });
+    
+    document.getElementById('class-report-search').addEventListener('input', (e) => {
+        renderClassReport(e.target.value.toLowerCase());
+    });
+
+    // ========================================================================
+    // INISIALISASI APLIKASI
+    // ========================================================================
+    
+    loadData(); // Memulai pemuatan data saat halaman dimuat
+
+});
+</script>
+
+</body>
+</html>
